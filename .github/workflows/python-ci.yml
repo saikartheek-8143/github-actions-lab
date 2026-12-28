@@ -9,7 +9,7 @@ on:
   pull_request:
     branches:
       - main
-     paths: 
+    paths: 
       - 'pythoy-unit-test/**' #It will copy the all files inside the docker folder 
       - '.github/workflows/python-ci.yml' 
 
