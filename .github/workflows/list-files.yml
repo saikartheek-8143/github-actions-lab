@@ -1,11 +1,9 @@
 name: List Repository Files # Workflow name
 
 on:                        
-  push:       
+  push:       # A/utomatic trigger
     branches:
       - main    # branch 
-
-  workflow_dispatch: # workflow_dispatch manually push 
 
 jobs:   # 
   list-files:   #This creates a job named list-files.
