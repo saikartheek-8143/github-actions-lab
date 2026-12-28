@@ -1,0 +1,27 @@
+name: List Repository Files # Workflow name
+
+on:                        
+  push:       
+    branches:
+      - main    # branch 
+
+  workflow_dispatch: # workflow_dispatch manually push 
+
+jobs:   # 
+  list-files:   #This creates a job named list-files.
+
+    runs-on: ubuntu-latest #GitHub uses an Ubuntu runner to execute the job.
+
+    steps:
+
+      - name: Checkout Repository   
+        uses: actions/checkout@v4  #It downloads your GitHub repository code into the GitHub Actions runner
+ 
+      - name: Display Current Directory
+        run: pwd  #present working directory 
+
+      - name: List Repository Files
+        run: ls -la   #This Linux command lists files
+
+      - name: List All Files Recursively
+        run: find . -type f -not -path './.git/*'  #This lists files inside the repository's folders and subfolders, excluding Git's internal metadata.
