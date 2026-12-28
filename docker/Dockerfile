@@ -1,16 +1,16 @@
-FROM python:3.12-slim   #image
+FROM python:3.12-slim   
 
-WORKDIR /app      #working dir is /app 
+WORKDIR /app   
 
-COPY requirements.txt .    #copying requirements.txt from current  dir
+COPY requirements.txt .  
 
-RUN pip install --no-cache-dir -r requirements.txt   #installing module inside requirements.txt file 
+RUN pip install --no-cache-dir -r requirements.txt  
 
-COPY app.py .   # copying the python file 
+COPY app.py .  
 
-EXPOSE 5000       # exposing public with 5000 port 
+EXPOSE 5000    
 
-CMD ["python", "app.py"]   # running in app.py file 
+CMD ["python", "app.py"]  
 
 
 
