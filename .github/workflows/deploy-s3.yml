@@ -1,0 +1,50 @@
+name: Deploy Website to AWS S3
+
+# Trigger the workflow
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'pythoy-unit-test/website/**'
+      - '.github/workflows/deploy-s3.yml'
+
+  workflow_dispatch:
+
+# GitHub token permissions
+permissions:
+  id-token: write
+  contents: read
+
+# Define jobs
+jobs:
+  deploy:
+
+    # GitHub runner
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Download repository code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Authenticate with AWS
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # Step 3: Verify AWS authentication
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
+
+      # Step 4: Upload website files to S3
+      - name: Deploy Website to S3
+        run: |
+          aws s3 sync pythoy-unit-test/website/ s3://${{ vars.S3_BUCKET }}/ --delete
+
+      # Step 5: Display success message
+      - name: Deployment Success
+        run: echo "Website deployed successfully to AWS S3!"
