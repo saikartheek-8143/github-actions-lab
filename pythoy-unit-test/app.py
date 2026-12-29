@@ -1,5 +1,4 @@
 from flask import Flask
-import unused_module
 
 app = Flask(__name__)
 
