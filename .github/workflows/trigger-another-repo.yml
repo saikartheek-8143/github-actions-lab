@@ -1,0 +1,37 @@
+name: Trigger Another Repository
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'pythoy-unit-test/**/*.py'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trigger-deployment:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Repository B
+        env:
+          GH_TOKEN: ${{ secrets.CROSS_REPO_TOKEN }}
+          SOURCE_REPO: ${{ github.repository }}
+          SOURCE_BRANCH: ${{ github.ref_name }}
+          SOURCE_SHA: ${{ github.sha }}
+
+        run: |
+          gh api \
+            --method POST \
+            repos/saikartheek-8143/github-actions-deployment/dispatches \
+            -f event_type=deploy_application \
+            -f "client_payload[repository]=$SOURCE_REPO" \
+            -f "client_payload[branch]=$SOURCE_BRANCH" \
+            -f "client_payload[sha]=$SOURCE_SHA"
+
+      - name: Display Success Message
+        run: echo "Repository B triggered successfully!"

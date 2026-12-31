@@ -1,11 +1,10 @@
 name: Deploy Website to AWS S3
 
 # Trigger the workflow
-# on:
-#   push:
-#     branches:
-#       - main
-#     workflow_dispatch:
+on:
+  push:
+    branches:
+      - main
     paths:
       - 'pythoy-unit-test/website/**'
       - '.github/workflows/deploy-s3.yml'
